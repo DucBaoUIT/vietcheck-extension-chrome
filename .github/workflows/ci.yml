@@ -66,7 +66,7 @@ jobs:
         run: zip -r ../../vietcheck-chrome-extension.zip .
 
       - name: Upload Extension Artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: vietcheck-chrome-extension
           path: vietcheck-chrome-extension.zip
