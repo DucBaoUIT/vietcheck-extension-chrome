@@ -68,7 +68,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Download WASM package artifact
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           name: release-wasm-pkg
           path: extension/src/wasm
@@ -105,7 +105,7 @@ jobs:
       contents: write
     steps:
       - name: Download built dist artifact
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           name: release-extension-dist
           path: extension/dist
