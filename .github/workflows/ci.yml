@@ -1,0 +1,73 @@
+name: CI — Test & Build VietCheck
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    name: Rust Tests + WASM + Chrome Extension
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Rust toolchain (with wasm32 target)
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+
+      - name: Cache Cargo dependencies
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: rust-core
+
+      - name: Run Rust unit tests
+        run: cargo test --manifest-path rust-core/Cargo.toml --locked
+
+      - name: Install wasm-pack
+        uses: taiki-e/install-action@wasm-pack
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: extension/package-lock.json
+
+      - name: Install extension dependencies
+        working-directory: extension
+        run: npm ci
+
+      - name: Compile Rust core to WebAssembly
+        working-directory: extension
+        run: npm run build:wasm
+
+      - name: Typecheck TypeScript
+        working-directory: extension
+        run: npm run typecheck
+
+      - name: Build Chrome Extension
+        working-directory: extension
+        run: npm run build:ext
+
+      - name: Package Chrome Extension ZIP
+        working-directory: extension/dist
+        run: zip -r ../../vietcheck-chrome-extension.zip .
+
+      - name: Upload Extension Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: vietcheck-chrome-extension
+          path: vietcheck-chrome-extension.zip
+          retention-days: 14

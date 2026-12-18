@@ -1,0 +1,17 @@
+{
+  "name": "vietcheck-extension",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:wasm": "wasm-pack build ../rust-core --target web --out-dir ../extension/src/wasm --out-name vietcheck_core",
+    "build:ext": "node build.mjs",
+    "build": "npm run build:wasm && npm run build:ext",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.287",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.0"
+  }
+}

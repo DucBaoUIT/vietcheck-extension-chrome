@@ -1,0 +1,18 @@
+# Rust build artifacts
+rust-core/target/
+
+# Node & Vite build artifacts
+extension/node_modules/
+extension/dist/
+
+# Generated WASM package (rebuilt automatically in CI & local build)
+extension/src/wasm/
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
+.vscode/
+.idea/

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VietCheck</title>
+    <link rel="stylesheet" href="./popup.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <div class="brand">
+          <div class="logo">V✓</div>
+          <div>
+            <h1>VietCheck</h1>
+            <p class="subtitle">Rust + WebAssembly · 100% Offline</p>
+          </div>
+        </div>
+        <label class="switch" title="Bật / Tắt VietCheck">
+          <input type="checkbox" id="toggle-enabled" checked />
+          <span class="slider"></span>
+        </label>
+      </header>
+
+      <section class="card">
+        <div class="section-title">Quy tắc đặt dấu thanh</div>
+        <div class="segmented" role="radiogroup">
+          <label class="seg-option">
+            <input type="radio" name="toneStyle" value="new" checked />
+            <span>Kiểu mới <em>(hoà, khoẻ, thuý)</em></span>
+          </label>
+          <label class="seg-option">
+            <input type="radio" name="toneStyle" value="old" />
+            <span>Kiểu cũ <em>(hòa, khỏe, thúy)</em></span>
+          </label>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-title">Kiểm tra nhanh</div>
+        <textarea
+          id="quick-input"
+          rows="3"
+          placeholder="Thử gõ: Tooi đang hocj tieengs Vieetj, cái gế này rất đẹp..."
+        ></textarea>
+        <div id="quick-results" class="quick-results"></div>
+      </section>
+
+      <section class="card">
+        <div class="section-title">
+          Từ điển cá nhân <span id="dict-count" class="badge">0</span>
+        </div>
+        <div class="dict-add">
+          <input
+            type="text"
+            id="custom-word-input"
+            placeholder="Thêm từ bỏ qua (tên riêng, thuật ngữ)..."
+          />
+          <button id="add-word-btn" type="button">Thêm</button>
+        </div>
+        <div id="custom-words-list" class="chips"></div>
+      </section>
+    </div>
+
+    <script type="module" src="./popup.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VietCheck — Trang kiểm thử chính tả & ngữ cảnh Tiếng Việt</title>
+    <style>
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        max-width: 760px;
+        margin: 40px auto;
+        padding: 0 20px;
+        background: #f8fafc;
+        color: #0f172a;
+      }
+      h1 { color: #059669; margin-bottom: 6px; }
+      p.lead { color: #475569; margin-bottom: 24px; }
+      .box {
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 18px;
+        margin-bottom: 20px;
+      }
+      label { display: block; font-weight: 600; margin-bottom: 8px; }
+      textarea, input, .editor {
+        width: 100%;
+        box-sizing: border-box;
+        font-family: inherit;
+        font-size: 16px;
+        line-height: 1.6;
+        padding: 12px 14px;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        outline: none;
+      }
+      textarea:focus, input:focus, .editor:focus {
+        border-color: #10b981;
+        box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+      }
+      .editor { min-height: 110px; background: #fff; }
+      .hint { font-size: 13px; color: #64748b; margin-top: 6px; }
+    </style>
+  </head>
+  <body>
+    <h1>VietCheck Demo (v0.2)</h1>
+    <p class="lead">Click vào từng ô bên dưới để xem gạch chân đỏ (chính tả), vàng (dấu/Telex-VNI) và xanh dương (ngữ cảnh câu).</p>
+
+    <div class="box">
+      <label for="ctx">1. Kiểm tra ngữ cảnh nguyên câu (gạch chân xanh dương):</label>
+      <textarea id="ctx" rows="3">Ngoái ra, em kiểm trà lại hệ thóng để sử lý lỗi. Vô hình chung chúng tôi đã chuẩn đoán sai và và cần bổ xung ngay.</textarea>
+    </div>
+
+    <div class="box">
+      <label for="ta">2. Chính tả, luật phụ âm, vị trí dấu thanh & Telex/VNI:</label>
+      <textarea id="ta" rows="3">Tooi đang hocj tieengs Vieetj với nguoiwf ban5. Cái gế này ngĩ là ciểm tra rất tôt, hòa bình và khỏe mạnh.</textarea>
+    </div>
+
+    <div class="box">
+      <label>3. Vùng soạn thảo ContentEditable (tương tự Gmail / Facebook / Notion):</label>
+      <div class="editor" contenteditable="true">
+        ngoái ra, em kiểm tra lại báo cáo và cập nhập tiến độ cho mọi nguoiwf.
+      </div>
+    </div>
+
+    <div class="box">
+      <label for="sec">4. Kiểm thử bảo mật — Ô mật khẩu / OTP (VietCheck phải bỏ qua hoàn toàn):</label>
+      <input id="sec" type="text" name="otp_code" autocomplete="one-time-code" value="ngoái ra gế tieengs" />
+      <div class="hint">Ô này có <code>autocomplete="one-time-code"</code> nên VietCheck sẽ không đọc hay gạch chân.</div>
+    </div>
+  </body>
+</html>
