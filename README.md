@@ -28,9 +28,9 @@ Extension trình duyệt Chrome (Manifest V3) kiểm tra chính tả và ngữ c
 
 1. Mở Chrome và truy cập: `chrome://extensions/`
 2. Bật **Developer mode** (góc trên bên phải).
-3. Bấm **Load unpacked** và chọn thư mục:
+3. Bấm **Load unpacked** và chọn thư mục build của dự án:
    ```
-   /Users/ducbao/Documents/Tool/extensions/extension/dist
+   <path-to-repo>/extension/dist
    ```
 4. Mở trang thử nghiệm `test-page.html` (hoặc bất kỳ trang web nào có ô nhập liệu) để trải nghiệm ngay.
    *(Nếu đã cài bản cũ trước đó, chỉ cần nhấn nút **Reload** ↻ trên thẻ VietCheck trong `chrome://extensions/`.)*

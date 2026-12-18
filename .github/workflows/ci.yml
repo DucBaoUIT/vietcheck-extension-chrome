@@ -14,18 +14,15 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build-and-test:
-    name: Rust Tests + WASM + Chrome Extension
+  rust-test:
+    name: 1. Rust Unit Tests
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
-      - name: Setup Rust toolchain (with wasm32 target)
+      - name: Setup Rust toolchain
         uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: wasm32-unknown-unknown
 
       - name: Cache Cargo dependencies
         uses: Swatinem/rust-cache@v2
@@ -35,11 +32,54 @@ jobs:
       - name: Run Rust unit tests
         run: cargo test --manifest-path rust-core/Cargo.toml --locked
 
+  build-wasm:
+    name: 2. Build Rust → WebAssembly
+    needs: rust-test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Rust toolchain (wasm32 target)
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+
+      - name: Cache Cargo dependencies
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: rust-core
+
       - name: Install wasm-pack
         uses: taiki-e/install-action@wasm-pack
 
+      - name: Compile Rust core to WebAssembly
+        working-directory: extension
+        run: npm run build:wasm
+
+      - name: Upload WASM package artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: wasm-pkg
+          path: extension/src/wasm
+          retention-days: 1
+
+  build-extension:
+    name: 3. Typecheck & Build Extension
+    needs: build-wasm
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Download WASM package artifact
+        uses: actions/download-artifact@v7
+        with:
+          name: wasm-pkg
+          path: extension/src/wasm
+
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -49,10 +89,6 @@ jobs:
         working-directory: extension
         run: npm ci
 
-      - name: Compile Rust core to WebAssembly
-        working-directory: extension
-        run: npm run build:wasm
-
       - name: Typecheck TypeScript
         working-directory: extension
         run: npm run typecheck
@@ -61,13 +97,34 @@ jobs:
         working-directory: extension
         run: npm run build:ext
 
-      - name: Package Chrome Extension ZIP
-        working-directory: extension/dist
-        run: zip -r ../../vietcheck-chrome-extension.zip .
+      - name: Upload built dist artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: extension-dist
+          path: extension/dist
+          retention-days: 1
 
-      - name: Upload Extension Artifact
-        uses: actions/upload-artifact@v4
+  package-artifact:
+    name: 4. Package Chrome Extension ZIP
+    needs: build-extension
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download built dist artifact
+        uses: actions/download-artifact@v7
+        with:
+          name: extension-dist
+          path: extension/dist
+
+      - name: Zip Chrome Extension & generate SHA256
+        run: |
+          (cd extension/dist && zip -r ../../vietcheck-chrome-extension.zip .)
+          sha256sum vietcheck-chrome-extension.zip > vietcheck-chrome-extension.zip.sha256
+
+      - name: Upload final Chrome Extension ZIP
+        uses: actions/upload-artifact@v7
         with:
           name: vietcheck-chrome-extension
-          path: vietcheck-chrome-extension.zip
+          path: |
+            vietcheck-chrome-extension.zip
+            vietcheck-chrome-extension.zip.sha256
           retention-days: 14
